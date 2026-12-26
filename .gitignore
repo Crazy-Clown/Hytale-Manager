@@ -1,0 +1,41 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+
+# Logs and temp
+*.log
+*.tmp
+TEMP/
+
+# Environment / secrets
+.env
+.env.*
+auth.enc
+auth.key
+# The sign-in of Hytale's downloader, wherever it is
+credentials.json
+.hytale-downloader-credentials.json
+
+# .NET build output
+bin/
+obj/
+*.user
+.vs/
+TestResults/
+publish/
+
+# Hytale Manager's own data folder and the servers it creates, next to the exe
+Data/
+account.dat
+github.dat
+Instances/
+Servers/
+
+# Hytale's own files: never commit
+HytaleServer.jar
+HytaleServer.aot
+Assets.zip

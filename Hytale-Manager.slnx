@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/HytaleManager/HytaleManager.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/FakeServer/FakeServer.csproj" />
+    <Project Path="tests/HytaleManager.Tests/HytaleManager.Tests.csproj" />
+  </Folder>
+</Solution>

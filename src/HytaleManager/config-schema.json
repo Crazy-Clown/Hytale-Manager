@@ -1,0 +1,1749 @@
+{
+ "Server": [
+  {
+   "Name": "Version",
+   "Kind": "Whole"
+  },
+  {
+   "Name": "ServerName",
+   "Kind": "Text",
+   "Default": "Hytale Server"
+  },
+  {
+   "Name": "MOTD",
+   "Kind": "Text",
+   "Default": ""
+  },
+  {
+   "Name": "Password",
+   "Kind": "Text",
+   "Default": ""
+  },
+  {
+   "Name": "SentryDsn",
+   "Kind": "Text",
+   "Description": "The Sentry DSN for error reports. If absent, the server uses the Hytale DSN. If blank, Sentry is off. A custom DSN also receives errors from third-party plugins. Singleplayer ignores this key."
+  },
+  {
+   "Name": "MaxPlayers",
+   "Kind": "Whole",
+   "Default": 100
+  },
+  {
+   "Name": "MaxViewRadius",
+   "Kind": "Whole",
+   "Default": 32
+  },
+  {
+   "Name": "Defaults",
+   "Kind": "Group",
+   "Fields": [
+    {
+     "Name": "World",
+     "Kind": "Text",
+     "Default": "default"
+    },
+    {
+     "Name": "GameMode",
+     "Kind": "Option",
+     "Default": "Adventure",
+     "Options": [
+      "Adventure",
+      "Creative"
+     ]
+    },
+    {
+     "Name": "GameModeTypeOnDeath",
+     "Kind": "Text"
+    },
+    {
+     "Name": "HardcoreMode",
+     "Kind": "Text"
+    },
+    {
+     "Name": "HardcoreLives",
+     "Kind": "Whole",
+     "Description": "Lives per player for PerPlayer, or the shared pool size for Global. Defaults to 1. None ignores it.",
+     "Min": 1
+    },
+    {
+     "Name": "CrashRecovery",
+     "Kind": "Group",
+     "Description": "Recovery policy for the default world when its thread crashes.",
+     "Fields": [
+      {
+       "Name": "Mode",
+       "Kind": "Option",
+       "Description": "The action taken when the world crashes. One of None, Reload or Shutdown. If unset, the default world uses the singleplayer or dedicated default. Any other world with this block reloads.",
+       "Options": [
+        "None",
+        "Reload",
+        "Shutdown"
+       ]
+      },
+      {
+       "Name": "MaxAttempts",
+       "Kind": "Whole",
+       "Description": "The number of reload attempts before the fallback runs. Reload only.",
+       "Min": 1,
+       "Max": 100
+      },
+      {
+       "Name": "RetryDelaySeconds",
+       "Kind": "Whole",
+       "Description": "The delay in seconds before a reload attempt. Reload only.",
+       "Min": 1,
+       "Max": 3600
+      },
+      {
+       "Name": "Fallback",
+       "Kind": "Option",
+       "Description": "The action after the reload attempts run out. One of None or Shutdown. Reload only.",
+       "Options": [
+        "None",
+        "Reload",
+        "Shutdown"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "Name": "ConnectionTimeouts",
+   "Kind": "Group",
+   "Fields": [
+    {
+     "Name": "InitialTimeout",
+     "Kind": "Text"
+    },
+    {
+     "Name": "AuxStreamPendingTimeout",
+     "Kind": "Text"
+    },
+    {
+     "Name": "AuthTimeout",
+     "Kind": "Text"
+    },
+    {
+     "Name": "AuthGrantTimeout",
+     "Kind": "Text"
+    },
+    {
+     "Name": "AuthTokenTimeout",
+     "Kind": "Text"
+    },
+    {
+     "Name": "AuthServerExchangeTimeout",
+     "Kind": "Text"
+    },
+    {
+     "Name": "PasswordTimeout",
+     "Kind": "Text"
+    },
+    {
+     "Name": "PlayTimeout",
+     "Kind": "Text"
+    },
+    {
+     "Name": "SetupWorldSettings",
+     "Kind": "Text"
+    },
+    {
+     "Name": "SetupAssetsRequest",
+     "Kind": "Text"
+    },
+    {
+     "Name": "SetupSendAssets",
+     "Kind": "Text"
+    },
+    {
+     "Name": "SetupAddToUniverse",
+     "Kind": "Text"
+    }
+   ]
+  },
+  {
+   "Name": "RateLimit",
+   "Kind": "Group",
+   "Fields": [
+    {
+     "Name": "Enabled",
+     "Kind": "Switch",
+     "Description": "Determines whether packet rate limiting is enabled."
+    },
+    {
+     "Name": "PacketsPerSecond",
+     "Kind": "Whole",
+     "Description": "The number of packets allowed per second."
+    },
+    {
+     "Name": "BurstCapacity",
+     "Kind": "Whole",
+     "Description": "The number of packets that can be sent in a burst before rate limiting is applied."
+    }
+   ]
+  },
+  {
+   "Name": "Modules",
+   "Kind": "Json"
+  },
+  {
+   "Name": "LogLevels",
+   "Kind": "Json"
+  },
+  {
+   "Name": "Plugins",
+   "Kind": "Json"
+  },
+  {
+   "Name": "Mods",
+   "Kind": "Json"
+  },
+  {
+   "Name": "ModLoadOrder",
+   "Kind": "Json"
+  },
+  {
+   "Name": "DefaultModsEnabled",
+   "Kind": "Switch"
+  },
+  {
+   "Name": "RequireJoinPermission",
+   "Kind": "Switch",
+   "Default": false
+  },
+  {
+   "Name": "DisplayTmpTagsInStrings",
+   "Kind": "Switch",
+   "Default": false
+  },
+  {
+   "Name": "PlayerStorage",
+   "Kind": "Variant",
+   "Default": "Hytale",
+   "Key": "Type",
+   "Options": [
+    "Disk",
+    "Hytale"
+   ],
+   "Variants": {
+    "Disk": [
+     {
+      "Name": "Path",
+      "Kind": "Text",
+      "Default": "universe\\players"
+     }
+    ],
+    "Hytale": []
+   }
+  },
+  {
+   "Name": "UniverseResourceStorage",
+   "Kind": "Variant",
+   "Default": "Hytale",
+   "Key": "Type",
+   "Options": [
+    "Disk",
+    "Hytale"
+   ],
+   "Variants": {
+    "Disk": [
+     {
+      "Name": "Path",
+      "Kind": "Text",
+      "Default": "universe\\resources"
+     }
+    ],
+    "Hytale": []
+   }
+  },
+  {
+   "Name": "BanStorage",
+   "Kind": "Variant",
+   "Default": "Disk",
+   "Key": "Type",
+   "Options": [
+    "Disk"
+   ],
+   "Variants": {
+    "Disk": [
+     {
+      "Name": "Path",
+      "Kind": "Text",
+      "Default": "bans.json"
+     }
+    ]
+   }
+  },
+  {
+   "Name": "AuthCredentialStore",
+   "Kind": "Variant",
+   "Default": "Encrypted",
+   "Key": "Type",
+   "Options": [
+    "Encrypted",
+    "Memory"
+   ],
+   "Variants": {
+    "Encrypted": [
+     {
+      "Name": "Path",
+      "Kind": "Text",
+      "Default": "auth.enc"
+     }
+    ],
+    "Memory": []
+   }
+  },
+  {
+   "Name": "Update",
+   "Kind": "Group",
+   "Fields": [
+    {
+     "Name": "Enabled",
+     "Kind": "Switch",
+     "Description": "Determines whether to enable automatic update checks."
+    },
+    {
+     "Name": "CheckIntervalSeconds",
+     "Kind": "Whole",
+     "Description": "The interval, in seconds, between automatic update checks."
+    },
+    {
+     "Name": "NotifyPlayersOnAvailable",
+     "Kind": "Switch",
+     "Description": "Whether to notify players in-game when an update is available."
+    },
+    {
+     "Name": "Patchline",
+     "Kind": "Text",
+     "Description": "The patchline to check for updates on."
+    },
+    {
+     "Name": "RunBackupBeforeUpdate",
+     "Kind": "Switch",
+     "Description": "Determines whether to run a backup before applying an update."
+    },
+    {
+     "Name": "BackupConfigBeforeUpdate",
+     "Kind": "Switch",
+     "Description": "Determines whether to backup the server config before applying an update."
+    },
+    {
+     "Name": "AutoApplyMode",
+     "Kind": "Option",
+     "Description": "The mode for automatically applying updates.",
+     "Options": [
+      "Disabled",
+      "WhenEmpty",
+      "Scheduled"
+     ]
+    },
+    {
+     "Name": "AutoApplyDelayMinutes",
+     "Kind": "Whole",
+     "Description": "The delay in minutes before auto-applying an update while using SCHEDULED mode."
+    }
+   ]
+  },
+  {
+   "Name": "Backup",
+   "Kind": "Group",
+   "Fields": [
+    {
+     "Name": "Enabled",
+     "Kind": "Switch",
+     "Description": "Determines whether automatic backups are enabled. Can be overridden by the --backup CLI option."
+    },
+    {
+     "Name": "FrequencyMinutes",
+     "Kind": "Whole",
+     "Description": "The backup frequency in minutes. Must be at least 1. Can be overridden by the --backup-frequency CLI option."
+    },
+    {
+     "Name": "Directory",
+     "Kind": "Text",
+     "Description": "The backup directory path. Can be overridden by the --backup-directory CLI option."
+    },
+    {
+     "Name": "MaxCount",
+     "Kind": "Whole",
+     "Description": "The maximum number of recent backups to retain. Must be at least 1. Can be overridden by the --backup-max-count CLI option."
+    },
+    {
+     "Name": "ArchiveMaxCount",
+     "Kind": "Whole",
+     "Description": "The maximum number of archived backups to retain. Must be at least 1. Can be overridden by the --backup-archive-max-count CLI option."
+    }
+   ]
+  },
+  {
+   "Name": "Scheduler",
+   "Kind": "Group",
+   "Fields": [
+    {
+     "Name": "MaxThreads",
+     "Kind": "Whole",
+     "Description": "The number of worker threads that run scheduled tasks. Must be at least 1. Takes effect on the next server start."
+    }
+   ]
+  },
+  {
+   "Name": "WorkPool",
+   "Kind": "Group",
+   "Fields": [
+    {
+     "Name": "MaxThreads",
+     "Kind": "Whole",
+     "Description": "The number of worker threads for heavy background work, such as world generation. Must be at least 1 and at most two times the number of processors. If absent, the server uses all processors but one. Singleplayer on Apple Silicon uses all processors but two. The default is at least 2."
+    },
+    {
+     "Name": "BandShares",
+     "Kind": "Json",
+     "Description": "The part of the worker threads that the work of a band and of all less urgent bands can use together, from 0.01 to 1. The bands are Urgent, High, Normal and Low. A share below 1 keeps worker threads free for more urgent work. If a band is absent, a dedicated server uses 1 for Urgent and 0.8 for High, Normal and Low. Singleplayer uses 1 for Urgent, 0.8 for High and Normal, and 0.25 for Low. Singleplayer on Apple Silicon uses 0.6 for Normal."
+    },
+    {
+     "Name": "BucketWeights",
+     "Kind": "Json",
+     "Description": "The weight of each work bucket, from 0.01 to 100. A free worker thread goes to the bucket with the fewest running items for its weight. When one worker thread can start work, the buckets take turns by starts in the ratio of their weights. If a bucket is absent, the server uses the weight that the owner of the bucket gave."
+    }
+   ]
+  },
+  {
+   "Name": "WorldMap",
+   "Kind": "Group",
+   "Fields": [
+    {
+     "Name": "ViewRadiusMin",
+     "Kind": "Whole",
+     "Min": 0
+    },
+    {
+     "Name": "ViewRadiusMax",
+     "Kind": "Whole",
+     "Min": 0,
+     "Max": 512
+    }
+   ]
+  },
+  {
+   "Name": "FallbackServer",
+   "Kind": "Group",
+   "Fields": [
+    {
+     "Name": "Host",
+     "Kind": "Text",
+     "Default": ""
+    },
+    {
+     "Name": "Port",
+     "Kind": "Whole",
+     "Default": 0
+    }
+   ]
+  }
+ ],
+ "World": [
+  {
+   "Name": "Version",
+   "Kind": "Whole"
+  },
+  {
+   "Name": "UUID",
+   "Kind": "Text",
+   "Description": "The unique identifier for this world.\n\nInstances will ignore this and replace it with a freshly generated UUID when spawning the instance."
+  },
+  {
+   "Name": "DisplayName",
+   "Kind": "Text",
+   "Description": "The player facing name of this world."
+  },
+  {
+   "Name": "Seed",
+   "Kind": "Whole",
+   "Description": "The seed of the world, used for world generation.\n\nIf a seed is not set then one will be randomly generated."
+  },
+  {
+   "Name": "SpawnPoint",
+   "Kind": "Group",
+   "Description": "Deprecated: Please use SpawnProvider instead.",
+   "Fields": [
+    {
+     "Name": "X",
+     "Kind": "Decimal",
+     "Default": 0
+    },
+    {
+     "Name": "Y",
+     "Kind": "Decimal",
+     "Default": 0
+    },
+    {
+     "Name": "Z",
+     "Kind": "Decimal",
+     "Default": 0
+    },
+    {
+     "Name": "Pitch",
+     "Kind": "Decimal"
+    },
+    {
+     "Name": "Yaw",
+     "Kind": "Decimal"
+    },
+    {
+     "Name": "Roll",
+     "Kind": "Decimal"
+    }
+   ]
+  },
+  {
+   "Name": "SpawnProvider",
+   "Kind": "Variant",
+   "Description": "Sets the spawn provider for the world. \n\nThis controls where new players will enter the world at. This can be provided by world generation in some cases.",
+   "Default": "Global",
+   "Key": "Id",
+   "Options": [
+    "FitToHeightMap",
+    "Global",
+    "Individual"
+   ],
+   "Variants": {
+    "FitToHeightMap": [
+     {
+      "Name": "SpawnProvider",
+      "Kind": "Variant",
+      "Description": "The target spawn provider to take the initial spawn point from.",
+      "Default": "Global",
+      "Key": "Id",
+      "Options": [
+       "FitToHeightMap",
+       "Global",
+       "Individual"
+      ],
+      "Variants": {
+       "FitToHeightMap": [
+        {
+         "Name": "SpawnProvider",
+         "Kind": "Variant",
+         "Description": "The target spawn provider to take the initial spawn point from.",
+         "Default": "Global",
+         "Key": "Id",
+         "Options": [
+          "FitToHeightMap",
+          "Global",
+          "Individual"
+         ],
+         "Variants": {
+          "FitToHeightMap": [
+           {
+            "Name": "SpawnProvider",
+            "Kind": "Json",
+            "Description": "The target spawn provider to take the initial spawn point from."
+           }
+          ],
+          "Global": [
+           {
+            "Name": "SpawnPoint",
+            "Kind": "Json",
+            "Description": "The spawn point for all players to spawn at"
+           }
+          ],
+          "Individual": [
+           {
+            "Name": "SpawnPoints",
+            "Kind": "Json",
+            "Description": "The list of spawn points to select from."
+           }
+          ]
+         }
+        }
+       ],
+       "Global": [
+        {
+         "Name": "SpawnPoint",
+         "Kind": "Group",
+         "Description": "The spawn point for all players to spawn at",
+         "Fields": [
+          {
+           "Name": "X",
+           "Kind": "Decimal",
+           "Default": 0
+          },
+          {
+           "Name": "Y",
+           "Kind": "Decimal",
+           "Default": 0
+          },
+          {
+           "Name": "Z",
+           "Kind": "Decimal",
+           "Default": 0
+          },
+          {
+           "Name": "Pitch",
+           "Kind": "Decimal"
+          },
+          {
+           "Name": "Yaw",
+           "Kind": "Decimal"
+          },
+          {
+           "Name": "Roll",
+           "Kind": "Decimal"
+          }
+         ]
+        }
+       ],
+       "Individual": [
+        {
+         "Name": "SpawnPoints",
+         "Kind": "Json",
+         "Description": "The list of spawn points to select from."
+        }
+       ]
+      }
+     }
+    ],
+    "Global": [
+     {
+      "Name": "SpawnPoint",
+      "Kind": "Group",
+      "Description": "The spawn point for all players to spawn at",
+      "Fields": [
+       {
+        "Name": "X",
+        "Kind": "Decimal",
+        "Default": 0
+       },
+       {
+        "Name": "Y",
+        "Kind": "Decimal",
+        "Default": 0
+       },
+       {
+        "Name": "Z",
+        "Kind": "Decimal",
+        "Default": 0
+       },
+       {
+        "Name": "Pitch",
+        "Kind": "Decimal"
+       },
+       {
+        "Name": "Yaw",
+        "Kind": "Decimal"
+       },
+       {
+        "Name": "Roll",
+        "Kind": "Decimal"
+       }
+      ]
+     }
+    ],
+    "Individual": [
+     {
+      "Name": "SpawnPoints",
+      "Kind": "Json",
+      "Description": "The list of spawn points to select from."
+     }
+    ]
+   }
+  },
+  {
+   "Name": "WorldGen",
+   "Kind": "Variant",
+   "Description": "Sets the world generator that will be used by the world.",
+   "Default": "HytaleAssets",
+   "Key": "Type",
+   "Options": [
+    "CubicTest",
+    "Dummy",
+    "Flat",
+    "Hytale",
+    "HytaleAssets",
+    "HytaleGenerator",
+    "Void"
+   ],
+   "Variants": {
+    "CubicTest": [
+     {
+      "Name": "Tint",
+      "Kind": "Json",
+      "Description": "The tint applied to every column.",
+      "Default": "#5b9e28"
+     },
+     {
+      "Name": "Environment",
+      "Kind": "Text",
+      "Description": "The environment applied to every section."
+     },
+     {
+      "Name": "SpawnY",
+      "Kind": "Whole",
+      "Description": "The Y coordinate of the flat spawn platform top.",
+      "Default": 160
+     },
+     {
+      "Name": "FillBlockType",
+      "Kind": "Text",
+      "Description": "Neutral block used to fill the sub-surface crust beneath every region's coloured surface."
+     },
+     {
+      "Name": "SpawnBlockType",
+      "Kind": "Text",
+      "Description": "Surface block for the spawn platform region."
+     },
+     {
+      "Name": "HillsBlockType",
+      "Kind": "Text",
+      "Description": "Surface block for the rolling hills region (+X)."
+     },
+     {
+      "Name": "DefaultBlockType",
+      "Kind": "Text",
+      "Description": "Surface block for the default rolling hills that fill the world outside the labelled regions."
+     },
+     {
+      "Name": "IslandsGroundBlockType",
+      "Kind": "Text",
+      "Description": "Surface block for the low ground of the floating-islands region (+Z)."
+     },
+     {
+      "Name": "IslandsBlockType",
+      "Kind": "Text",
+      "Description": "Block for the floating island blobs of the islands region (+Z)."
+     },
+     {
+      "Name": "CanyonBlockType",
+      "Kind": "Text",
+      "Description": "Surface block for the canyon region (−X), whose surface dips below Y=0."
+     },
+     {
+      "Name": "CavesBlockType",
+      "Kind": "Text",
+      "Description": "Surface block for the caves/overhangs region (−Z)."
+     },
+     {
+      "Name": "WaterFloorBlockType",
+      "Kind": "Text",
+      "Description": "Surface block for the floor of the water-basin region (+X,+Z)."
+     },
+     {
+      "Name": "StairsBlockType",
+      "Kind": "Text",
+      "Description": "Surface block for the staircase region (−X,−Z)."
+     },
+     {
+      "Name": "TowerBlockType",
+      "Kind": "Text",
+      "Description": "Block for the never-ending tower region (−X,+Z): its ground surface and the base colour of the tower walls."
+     },
+     {
+      "Name": "TowerAccentBlockType",
+      "Kind": "Text",
+      "Description": "Accent block woven through the tower walls as a helix, so vertical movement is visible against the base colour."
+     },
+     {
+      "Name": "WaterFluidType",
+      "Kind": "Text",
+      "Description": "Fluid used to flood the water-basin region up to WATER_LEVEL."
+     },
+     {
+      "Name": "PrefabPaths",
+      "Kind": "Json",
+      "Description": "Asset-relative prefab paths to sprinkle deterministically through the world."
+     },
+     {
+      "Name": "PrefabCellSize",
+      "Kind": "Whole",
+      "Description": "Edge length of the 3D cells used for prefab placement; one cell rolls at most one prefab.",
+      "Default": 64
+     },
+     {
+      "Name": "MaxPrefabExtent",
+      "Kind": "Whole",
+      "Description": "Maximum half-extent (in blocks) any configured prefab can span from its anchor. Bounds the cells inspected per section.",
+      "Default": 32
+     },
+     {
+      "Name": "PrefabDensity",
+      "Kind": "Decimal",
+      "Description": "Probability [0, 1] that a given spawn cell rolls a prefab."
+     }
+    ],
+    "Dummy": [],
+    "Flat": [
+     {
+      "Name": "Tint",
+      "Kind": "Json",
+      "Description": "The tint to set for all chunks that are generated.",
+      "Default": "#5b9e28"
+     },
+     {
+      "Name": "Layers",
+      "Kind": "Json",
+      "Description": "The list of layers to add to the world."
+     }
+    ],
+    "Hytale": [
+     {
+      "Name": "Name",
+      "Kind": "Text",
+      "Description": "The legacy generator name. It selects the matching WorldGenWorld asset.",
+      "Default": "Default"
+     },
+     {
+      "Name": "Version",
+      "Kind": "Text",
+      "Description": "Retired and ignored. The legacy generator version no longer affects world generation."
+     },
+     {
+      "Name": "Path",
+      "Kind": "Text",
+      "Description": "Retired and ignored. Custom legacy world generation paths are no longer loaded."
+     }
+    ],
+    "HytaleAssets": [
+     {
+      "Name": "Config",
+      "Kind": "Text",
+      "Description": "The WorldGenWorld asset key. The default is \"Default\".",
+      "Default": "Default"
+     }
+    ],
+    "HytaleGenerator": [
+     {
+      "Name": "WorldStructure",
+      "Kind": "Text",
+      "Description": "The world structure to be used for this world.",
+      "Default": "Default"
+     },
+     {
+      "Name": "SeedOverride",
+      "Kind": "Text",
+      "Description": "If set, this will override the world's seed to ensure consistency."
+     }
+    ],
+    "Void": [
+     {
+      "Name": "Tint",
+      "Kind": "Json",
+      "Description": "The tint to set for all chunks that are generated."
+     },
+     {
+      "Name": "Environment",
+      "Kind": "Text",
+      "Description": "The environment to set for every column in generated chunks."
+     }
+    ]
+   }
+  },
+  {
+   "Name": "WorldMap",
+   "Kind": "Variant",
+   "Default": "WorldGen",
+   "Key": "Type",
+   "Options": [
+    "Disabled",
+    "WorldGen"
+   ],
+   "Variants": {
+    "Disabled": [],
+    "WorldGen": []
+   }
+  },
+  {
+   "Name": "WorldMapConfig",
+   "Kind": "Group",
+   "Description": "Optional per-world overrides for world map configuration and limits.",
+   "Fields": [
+    {
+     "Name": "ViewRadiusMin",
+     "Kind": "Whole",
+     "Min": 0
+    },
+    {
+     "Name": "ViewRadiusMax",
+     "Kind": "Whole",
+     "Min": 0,
+     "Max": 512
+    }
+   ]
+  },
+  {
+   "Name": "ChunkStorage",
+   "Kind": "Variant",
+   "Description": "Sets the storage system that will be used by the world to store chunks.",
+   "Default": "RocksDb",
+   "Key": "Type",
+   "Options": [
+    "Empty",
+    "Hytale",
+    "IndexedStorage",
+    "Migration",
+    "RocksDb"
+   ],
+   "Variants": {
+    "Empty": [],
+    "Hytale": [
+     {
+      "Name": "Version",
+      "Kind": "Whole"
+     }
+    ],
+    "IndexedStorage": [
+     {
+      "Name": "FlushOnWrite",
+      "Kind": "Switch",
+      "Description": "Controls whether the indexed storage flushes during writes.\nRecommended to be enabled to prevent corruption of chunks during unclean shutdowns.",
+      "Default": false
+     }
+    ],
+    "Migration": [
+     {
+      "Name": "Loaders",
+      "Kind": "Json",
+      "Description": "A list of storage providers to use as chunk loaders.\n\nEach loader will be tried in order to load a chunk, returning the chunk if found otherwise trying the next loaded until found or none are left."
+     },
+     {
+      "Name": "Saver",
+      "Kind": "Variant",
+      "Description": "The storage provider to use to save chunks.",
+      "Default": "RocksDb",
+      "Key": "Type",
+      "Options": [
+       "Empty",
+       "Hytale",
+       "IndexedStorage",
+       "Migration",
+       "RocksDb"
+      ],
+      "Variants": {
+       "Empty": [],
+       "Hytale": [
+        {
+         "Name": "Version",
+         "Kind": "Whole"
+        }
+       ],
+       "IndexedStorage": [
+        {
+         "Name": "FlushOnWrite",
+         "Kind": "Switch",
+         "Description": "Controls whether the indexed storage flushes during writes.\nRecommended to be enabled to prevent corruption of chunks during unclean shutdowns.",
+         "Default": false
+        }
+       ],
+       "Migration": [
+        {
+         "Name": "Loaders",
+         "Kind": "Json",
+         "Description": "A list of storage providers to use as chunk loaders.\n\nEach loader will be tried in order to load a chunk, returning the chunk if found otherwise trying the next loaded until found or none are left."
+        },
+        {
+         "Name": "Saver",
+         "Kind": "Variant",
+         "Description": "The storage provider to use to save chunks.",
+         "Default": "RocksDb",
+         "Key": "Type",
+         "Options": [
+          "Empty",
+          "Hytale",
+          "IndexedStorage",
+          "Migration",
+          "RocksDb"
+         ],
+         "Variants": {
+          "Empty": [],
+          "Hytale": [
+           {
+            "Name": "Version",
+            "Kind": "Whole"
+           }
+          ],
+          "IndexedStorage": [
+           {
+            "Name": "FlushOnWrite",
+            "Kind": "Switch",
+            "Description": "Controls whether the indexed storage flushes during writes.\nRecommended to be enabled to prevent corruption of chunks during unclean shutdowns.",
+            "Default": false
+           }
+          ],
+          "Migration": [
+           {
+            "Name": "Loaders",
+            "Kind": "Json",
+            "Description": "A list of storage providers to use as chunk loaders.\n\nEach loader will be tried in order to load a chunk, returning the chunk if found otherwise trying the next loaded until found or none are left."
+           },
+           {
+            "Name": "Saver",
+            "Kind": "Json",
+            "Description": "The storage provider to use to save chunks."
+           }
+          ],
+          "RocksDb": []
+         }
+        }
+       ],
+       "RocksDb": []
+      }
+     }
+    ],
+    "RocksDb": []
+   }
+  },
+  {
+   "Name": "ChunkConfig",
+   "Kind": "Group",
+   "Description": "Configuration for chunk related settings",
+   "Fields": [
+    {
+     "Name": "PregenerateRegion",
+     "Kind": "Group",
+     "Description": "Sets the region, in block coordinates, that the world pregenerates.\n\nIf set, the world generates every chunk section in the region when it starts. The maximum coordinates are inclusive.",
+     "Fields": [
+      {
+       "Name": "Min",
+       "Kind": "Group",
+       "Fields": [
+        {
+         "Name": "X",
+         "Kind": "Decimal",
+         "Default": 0
+        },
+        {
+         "Name": "Y",
+         "Kind": "Decimal",
+         "Default": 0
+        },
+        {
+         "Name": "Z",
+         "Kind": "Decimal",
+         "Default": 0
+        }
+       ]
+      },
+      {
+       "Name": "Max",
+       "Kind": "Group",
+       "Fields": [
+        {
+         "Name": "X",
+         "Kind": "Decimal",
+         "Default": 0
+        },
+        {
+         "Name": "Y",
+         "Kind": "Decimal",
+         "Default": 0
+        },
+        {
+         "Name": "Z",
+         "Kind": "Decimal",
+         "Default": 0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "Name": "KeepLoadedRegion",
+     "Kind": "Group",
+     "Description": "Sets a region of chunk sections, in block coordinates, that never unload once loaded.\n\nThe maximum coordinates are inclusive.",
+     "Fields": [
+      {
+       "Name": "Min",
+       "Kind": "Group",
+       "Fields": [
+        {
+         "Name": "X",
+         "Kind": "Decimal",
+         "Default": 0
+        },
+        {
+         "Name": "Y",
+         "Kind": "Decimal",
+         "Default": 0
+        },
+        {
+         "Name": "Z",
+         "Kind": "Decimal",
+         "Default": 0
+        }
+       ]
+      },
+      {
+       "Name": "Max",
+       "Kind": "Group",
+       "Fields": [
+        {
+         "Name": "X",
+         "Kind": "Decimal",
+         "Default": 0
+        },
+        {
+         "Name": "Y",
+         "Kind": "Decimal",
+         "Default": 0
+        },
+        {
+         "Name": "Z",
+         "Kind": "Decimal",
+         "Default": 0
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "Name": "IsTicking",
+   "Kind": "Switch",
+   "Description": "Sets whether chunks in this world are ticking or not.",
+   "Default": true
+  },
+  {
+   "Name": "IsBlockTicking",
+   "Kind": "Switch",
+   "Description": "Sets whether blocks in this world are ticking or not. When false, scheduled block ticks, random ticks such as grass spread, fluid flow, farming growth and block physics pause. They resume when it is set back to true, and farming growth catches up on the paused game time.",
+   "Default": true
+  },
+  {
+   "Name": "IsPvpEnabled",
+   "Kind": "Switch",
+   "Description": "Sets whether PvP is allowed in this world or not.",
+   "Default": false
+  },
+  {
+   "Name": "IsFallDamageEnabled",
+   "Kind": "Switch",
+   "Description": "Sets whether fall damage is allowed in this world or not.",
+   "Default": true
+  },
+  {
+   "Name": "IsSeasonalModelAttachmentsEnabled",
+   "Kind": "Switch",
+   "Description": "Sets whether Seasonal conditions of conditional model attachments can be met in this world. If false, model attachments that need a Seasonal condition are not added. Other conditions are not affected.",
+   "Default": true
+  },
+  {
+   "Name": "IsGameTimePaused",
+   "Kind": "Switch",
+   "Description": "Sets whether the game time is paused.\n\nThis effects things like day/night cycles and things that rely on those.",
+   "Default": false
+  },
+  {
+   "Name": "GameTime",
+   "Kind": "Text",
+   "Description": "The current time of day in the world."
+  },
+  {
+   "Name": "ForcedWeather",
+   "Kind": "Text",
+   "Description": "Sets the type of weather that is being forced to be active in this world."
+  },
+  {
+   "Name": "ClientEffects",
+   "Kind": "Group",
+   "Description": "Settings for the client's weather and post-processing effects in this world.",
+   "Fields": [
+    {
+     "Name": "SunHeightPercent",
+     "Kind": "Decimal"
+    },
+    {
+     "Name": "SunAngleDegrees",
+     "Kind": "Decimal"
+    },
+    {
+     "Name": "BloomIntensity",
+     "Kind": "Decimal"
+    },
+    {
+     "Name": "BloomPower",
+     "Kind": "Decimal"
+    },
+    {
+     "Name": "SunIntensity",
+     "Kind": "Decimal"
+    },
+    {
+     "Name": "SunshaftIntensity",
+     "Kind": "Decimal"
+    },
+    {
+     "Name": "SunshaftScaleFactor",
+     "Kind": "Decimal"
+    }
+   ]
+  },
+  {
+   "Name": "PregenerateRegion",
+   "Kind": "Group",
+   "Fields": [
+    {
+     "Name": "Min",
+     "Kind": "Group",
+     "Fields": [
+      {
+       "Name": "X",
+       "Kind": "Decimal",
+       "Default": 0
+      },
+      {
+       "Name": "Y",
+       "Kind": "Decimal",
+       "Default": 0
+      },
+      {
+       "Name": "Z",
+       "Kind": "Decimal",
+       "Default": 0
+      }
+     ]
+    },
+    {
+     "Name": "Max",
+     "Kind": "Group",
+     "Fields": [
+      {
+       "Name": "X",
+       "Kind": "Decimal",
+       "Default": 0
+      },
+      {
+       "Name": "Y",
+       "Kind": "Decimal",
+       "Default": 0
+      },
+      {
+       "Name": "Z",
+       "Kind": "Decimal",
+       "Default": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "Name": "RequiredPlugins",
+   "Kind": "Json",
+   "Description": "Sets the plugins that are required to be enabled for this world to function."
+  },
+  {
+   "Name": "GameMode",
+   "Kind": "Option",
+   "Description": "Sets the default gamemode for this world.",
+   "Options": [
+    "Adventure",
+    "Creative"
+   ]
+  },
+  {
+   "Name": "DefaultPermissionGroup",
+   "Kind": "Text",
+   "Description": "The default permission group assigned to new players joining this world."
+  },
+  {
+   "Name": "IsSpawningNPC",
+   "Kind": "Switch",
+   "Description": "Whether NPCs can spawn in this world or not.",
+   "Default": true
+  },
+  {
+   "Name": "IsBlockSpawnersEnabled",
+   "Kind": "Switch",
+   "Description": "Whether block spawners resolve into their target blocks in this world.",
+   "Default": true
+  },
+  {
+   "Name": "IsSpawnMarkersEnabled",
+   "Kind": "Switch",
+   "Description": "Whether spawn markers are enabled for this world.",
+   "Default": true
+  },
+  {
+   "Name": "IsAllNPCFrozen",
+   "Kind": "Switch",
+   "Description": "Whether all NPCs are frozen for this world",
+   "Default": false
+  },
+  {
+   "Name": "GameplayConfig",
+   "Kind": "Text",
+   "Description": "The gameplay configuration being used by this world",
+   "Default": "Default"
+  },
+  {
+   "Name": "Death",
+   "Kind": "Group",
+   "Description": "Inline death configuration overrides for this world. If set, these values take precedence over the referenced GameplayConfig.",
+   "Fields": [
+    {
+     "Name": "RespawnController",
+     "Kind": "Variant",
+     "Description": "The respawn controller that determines where the player respawns.",
+     "Key": "Type",
+     "Options": [
+      "ExitInstance",
+      "HomeOrSpawnPoint",
+      "WorldSpawnPoint"
+     ],
+     "Variants": {
+      "ExitInstance": [
+       {
+        "Name": "Fallback",
+        "Kind": "Variant",
+        "Key": "Type",
+        "Options": [
+         "ExitInstance",
+         "HomeOrSpawnPoint",
+         "WorldSpawnPoint"
+        ],
+        "Variants": {
+         "ExitInstance": [
+          {
+           "Name": "Fallback",
+           "Kind": "Json"
+          }
+         ],
+         "HomeOrSpawnPoint": [],
+         "WorldSpawnPoint": []
+        }
+       }
+      ],
+      "HomeOrSpawnPoint": [],
+      "WorldSpawnPoint": []
+     }
+    },
+    {
+     "Name": "ItemsLossMode",
+     "Kind": "Option",
+     "Description": "The mode used to compute what the entity will lose upon death.",
+     "Default": "None",
+     "Options": [
+      "None",
+      "All",
+      "Configured"
+     ]
+    },
+    {
+     "Name": "ItemsAmountLossPercentage",
+     "Kind": "Decimal",
+     "Description": "The amount (in %) of items lost for an ItemStack upon death (applied to the entire inventory). Used ONLY if `ItemsLossMode` is set to 'Configured` and applied to items that have `DropOnDeath` set to `true`.",
+     "Default": 10,
+     "Min": 0,
+     "Max": 100
+    },
+    {
+     "Name": "ItemsDurabilityLossPercentage",
+     "Kind": "Decimal",
+     "Description": "The amount of durability (in %) items lose upon death (applied to the entire inventory).",
+     "Default": 10,
+     "Min": 0,
+     "Max": 100
+    },
+    {
+     "Name": "GameModeTypeOnDeath",
+     "Kind": "Text",
+     "Description": "When set, dying players skip the respawn screen, respawn in place, and enter this GameModeType. When unset, normal death behavior applies."
+    }
+   ]
+  },
+  {
+   "Name": "DaytimeDurationSeconds",
+   "Kind": "Whole",
+   "Description": "Override for the duration of daytime in seconds. If set, takes precedence over the referenced GameplayConfig.",
+   "Min": 1,
+   "Max": 1073741823
+  },
+  {
+   "Name": "NighttimeDurationSeconds",
+   "Kind": "Whole",
+   "Description": "Override for the duration of nighttime in seconds. If set, takes precedence over the referenced GameplayConfig.",
+   "Min": 1,
+   "Max": 1073741823
+  },
+  {
+   "Name": "IsCompassUpdating",
+   "Kind": "Switch",
+   "Description": "Whether the compass is updating in this world",
+   "Default": true
+  },
+  {
+   "Name": "IsSavingPlayers",
+   "Kind": "Switch",
+   "Description": "Whether the configuration for player's is being saved for players in this world.",
+   "Default": true
+  },
+  {
+   "Name": "IsSavingChunks",
+   "Kind": "Switch",
+   "Description": "Whether the chunk data is allowed to be saved to the disk for this world.",
+   "Default": true
+  },
+  {
+   "Name": "SaveNewChunks",
+   "Kind": "Switch",
+   "Description": "Whether newly generated chunks should be marked for saving or not.\nEnabling this can prevent random chunks from being out of place if/when worldgen changes but will increase the size of the world on disk.",
+   "Default": true
+  },
+  {
+   "Name": "IsUnloadingChunks",
+   "Kind": "Switch",
+   "Description": "Whether the chunks should be unloaded like normally, or should be prevented from unloading at all.",
+   "Default": true
+  },
+  {
+   "Name": "IsObjectiveMarkersEnabled",
+   "Kind": "Switch",
+   "Description": "Whether objective markers are enabled for this world.",
+   "Default": true
+  },
+  {
+   "Name": "DeleteOnUniverseStart",
+   "Kind": "Switch",
+   "Description": "Whether this world should be deleted when loaded from Universe start. By default this is when going through the world folders in the universe directory.",
+   "Default": false
+  },
+  {
+   "Name": "DeleteOnRemove",
+   "Kind": "Switch",
+   "Description": "Whether this world should be deleted once its been removed from the server",
+   "Default": false
+  },
+  {
+   "Name": "CrashRecovery",
+   "Kind": "Group",
+   "Description": "Recovery policy for this world when its thread crashes. Overrides the server default.",
+   "Fields": [
+    {
+     "Name": "Mode",
+     "Kind": "Option",
+     "Description": "The action taken when the world crashes. One of None, Reload or Shutdown. If unset, the default world uses the singleplayer or dedicated default. Any other world with this block reloads.",
+     "Options": [
+      "None",
+      "Reload",
+      "Shutdown"
+     ]
+    },
+    {
+     "Name": "MaxAttempts",
+     "Kind": "Whole",
+     "Description": "The number of reload attempts before the fallback runs. Reload only.",
+     "Min": 1,
+     "Max": 100
+    },
+    {
+     "Name": "RetryDelaySeconds",
+     "Kind": "Whole",
+     "Description": "The delay in seconds before a reload attempt. Reload only.",
+     "Min": 1,
+     "Max": 3600
+    },
+    {
+     "Name": "Fallback",
+     "Kind": "Option",
+     "Description": "The action after the reload attempts run out. One of None or Shutdown. Reload only.",
+     "Options": [
+      "None",
+      "Reload",
+      "Shutdown"
+     ]
+    }
+   ]
+  },
+  {
+   "Name": "Instance",
+   "Kind": "Json",
+   "Description": "Instance specific configuration."
+  },
+  {
+   "Name": "DisabledFluidTickers",
+   "Kind": "Json",
+   "Description": "A set of fluid tag strings (e.g. \"Fluid=Water\", \"Fire=Fire\") whose tickers should be disabled in this world. Fluids matching any of these tags will not tick."
+  },
+  {
+   "Name": "ResourceStorage",
+   "Kind": "Variant",
+   "Description": "Sets the storage system that will be used to store resources.",
+   "Default": "Hytale",
+   "Key": "Type",
+   "Options": [
+    "Disk",
+    "Empty",
+    "Hytale"
+   ],
+   "Variants": {
+    "Disk": [
+     {
+      "Name": "Path",
+      "Kind": "Text",
+      "Default": "resources"
+     }
+    ],
+    "Empty": [],
+    "Hytale": []
+   }
+  },
+  {
+   "Name": "Plugin",
+   "Kind": "Group",
+   "Fields": [
+    {
+     "Name": "CreativeHub",
+     "Kind": "Group",
+     "Fields": [
+      {
+       "Name": "StartupInstance",
+       "Kind": "Text",
+       "Description": "The instance asset path under Server/Instances (for example Defaults/CreativeHub for the Crossroads template)."
+      }
+     ]
+    },
+    {
+     "Name": "Instance",
+     "Kind": "Group",
+     "Fields": [
+      {
+       "Name": "RemovalConditions",
+       "Kind": "Json",
+       "Description": "The set of conditions that have to be met to remove the world.\n\nIf no conditions are provided (e.g. a empty list) then the world will not be removed automatically"
+      },
+      {
+       "Name": "ReturnPoint",
+       "Kind": "Group",
+       "Description": "The location to send players to when leaving this world.",
+       "Fields": [
+        {
+         "Name": "World",
+         "Kind": "Text",
+         "Description": "The UUID of the world to return the player to."
+        },
+        {
+         "Name": "ReturnPoint",
+         "Kind": "Json",
+         "Description": "The location to send the player to."
+        },
+        {
+         "Name": "ReturnOnReconnect",
+         "Kind": "Switch",
+         "Description": "Whether this point should be triggered when a player reconnects into a world.",
+         "Default": false
+        },
+        {
+         "Name": "InstanceName",
+         "Kind": "Text",
+         "Description": "The instance asset the target world is a copy of, recorded when that instance opts into being respawned for returns. When the copy is gone by the time the player returns, a copy of this instance is reused or spawned instead."
+        },
+        {
+         "Name": "InstanceKey",
+         "Kind": "Text",
+         "Description": "The fixed world key the instance's single copy lives under, recorded together with InstanceName. Returns look the copy up by this key."
+        }
+       ]
+      },
+      {
+       "Name": "PreventReconnection",
+       "Kind": "Switch",
+       "Description": "Whether to prevent reconnecting into this world.\n\nPlayers that reconnect back into the world will forced out of the world to the return point (or their own).",
+       "Default": false
+      },
+      {
+       "Name": "InheritWorldSettings",
+       "Kind": "Switch",
+       "Description": "Whether a new copy of this instance inherits settings defined by the player upon world creation (e.g. fall damage, PvP). Disabled by default.",
+       "Default": false
+      },
+      {
+       "Name": "Discovery",
+       "Kind": "Group",
+       "Description": "Optional discovery configuration for displaying an event title when a player enters this instance for the first time.",
+       "Fields": [
+        {
+         "Name": "TitleKey",
+         "Kind": "Text",
+         "Description": "The translation key for the primary title (e.g., \"server.instances.gaia_temple.title\")."
+        },
+        {
+         "Name": "SubtitleKey",
+         "Kind": "Text",
+         "Description": "The translation key for the subtitle (e.g., \"server.instances.gaia_temple.subtitle\")."
+        },
+        {
+         "Name": "Display",
+         "Kind": "Switch",
+         "Description": "Whether to display the discovery title and play the discovery sound.",
+         "Default": true
+        },
+        {
+         "Name": "AlwaysDisplay",
+         "Kind": "Switch",
+         "Description": "Whether to always display the discovery title, even if already discovered.",
+         "Default": false
+        },
+        {
+         "Name": "DiscoverySoundEventId",
+         "Kind": "Text",
+         "Description": "The sound event ID to play when discovering this instance."
+        },
+        {
+         "Name": "Icon",
+         "Kind": "Text",
+         "Description": "The icon to display with the event title."
+        },
+        {
+         "Name": "Style",
+         "Kind": "Option",
+         "Description": "The style the client uses to present the event title.",
+         "Default": "Default",
+         "Options": [
+          "Default",
+          "Major",
+          "GoblinBreach",
+          "VoidEviction"
+         ]
+        },
+        {
+         "Name": "Major",
+         "Kind": "Switch",
+         "Description": "Deprecated field for whether this is a major discovery."
+        },
+        {
+         "Name": "Duration",
+         "Kind": "Decimal",
+         "Description": "The duration to display the event title for, in seconds."
+        },
+        {
+         "Name": "FadeInDuration",
+         "Kind": "Decimal",
+         "Description": "The fade-in duration for the event title, in seconds."
+        },
+        {
+         "Name": "FadeOutDuration",
+         "Kind": "Decimal",
+         "Description": "The fade-out duration for the event title, in seconds."
+        }
+       ]
+      },
+      {
+       "Name": "RespawnWhenTargeted",
+       "Kind": "Switch",
+       "Description": "Whether a return point targeting a copy of this instance reuses a live copy, or spawns a fresh one, when the original copy is gone. Requires InstanceKey. Only enable this on instances that restore their own state (or are stateless), because a fresh copy starts from the template.",
+       "Default": false
+      },
+      {
+       "Name": "InstanceKey",
+       "Kind": "Text",
+       "Description": "The fixed world key this instance's single copy lives under. Every spawn path converges on this one copy, and returns look it up by this key. Omit for instances that spawn a copy per use."
+      },
+      {
+       "Name": "InstanceName",
+       "Kind": "Text",
+       "Description": "The instance asset this world was spawned from. Set by the spawn flow; not authored."
+      },
+      {
+       "Name": "EventTitleOnRemoval",
+       "Kind": "Group",
+       "Description": "The event title to show to the players of this world while it closes. If no title is provided then the world closes immediately.",
+       "Fields": [
+        {
+         "Name": "PrimaryTitle",
+         "Kind": "Json",
+         "Description": "The main line of the title."
+        },
+        {
+         "Name": "SecondaryTitle",
+         "Kind": "Json",
+         "Description": "The line below the primary title. Leave it out for a title of one line."
+        },
+        {
+         "Name": "Style",
+         "Kind": "Option",
+         "Description": "The style the client uses to present the event title.",
+         "Default": "Default",
+         "Options": [
+          "Default",
+          "Major",
+          "GoblinBreach",
+          "VoidEviction"
+         ]
+        },
+        {
+         "Name": "Icon",
+         "Kind": "Text",
+         "Description": "The icon to show beside the title. Leave it empty for a title with no icon."
+        },
+        {
+         "Name": "DurationS",
+         "Kind": "Decimal",
+         "Description": "The time in seconds the title stays on screen, after the fade in."
+        },
+        {
+         "Name": "FadeInDurationS",
+         "Kind": "Decimal",
+         "Description": "The time in seconds the title takes to fade in."
+        },
+        {
+         "Name": "FadeOutDurationS",
+         "Kind": "Decimal",
+         "Description": "The time in seconds the title takes to fade out."
+        },
+        {
+         "Name": "SoundEventId",
+         "Kind": "Text",
+         "Description": "The sound event to play when the title is shown. Leave it out for a title with no sound."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "Name": "PortalWorldConfig",
+     "Kind": "Group",
+     "Description": "Marks a world as a portal world without a summoning device.",
+     "Fields": [
+      {
+       "Name": "Config",
+       "Kind": "Group",
+       "Description": "An inline portal key to mimic. On start, the world is configured as if summoned through a portal device with this key.",
+       "Fields": [
+        {
+         "Name": "PortalType",
+         "Kind": "Text",
+         "Description": "The ID of of the PortalType that this key opens."
+        },
+        {
+         "Name": "TimeLimitSeconds",
+         "Kind": "Whole",
+         "Description": "Overrides the PortalType's TimeLimitSeconds for worlds opened with this key. 0 or less means no time limit."
+        },
+        {
+         "Name": "AllowedEntryCount",
+         "Kind": "Whole",
+         "Description": "Overrides the PortalType's AllowedEntryCount for worlds opened with this key. 0 allows unlimited entries.",
+         "Min": 0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "Name": "WorldEvents",
+     "Kind": "Group",
+     "Fields": [
+      {
+       "Name": "EnableWorldEvents",
+       "Kind": "Switch",
+       "Description": "Sets whether world events run in this world. When false, no gameplay or global world events start and running events are cancelled.",
+       "Default": true
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

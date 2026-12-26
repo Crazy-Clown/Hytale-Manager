@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>Hytale-Manager</AssemblyName>
+    <RootNamespace>HytaleManager</RootNamespace>
+    <ApplicationHighDpiMode>SystemAware</ApplicationHighDpiMode>
+    <ApplicationIcon>app.ico</ApplicationIcon> <!-- made by tools/make-icon.cs -->
+    <Version>0.5.0</Version>
+    <NoWarn>$(NoWarn);WFO1000</NoWarn> <!-- about the visual designer, which these windows are not made with -->
+    <Product>Hytale Manager</Product>
+    <AssemblyTitle>Hytale Manager</AssemblyTitle>
+    <Description>Manages dedicated Hytale servers.</Description>
+    <!-- Builds record /_/ instead of this PC's folder paths (in the exe's debug info and stack traces). -->
+    <ContinuousIntegrationBuild>true</ContinuousIntegrationBuild>
+    <DeterministicSourcePaths>true</DeterministicSourcePaths>
+    <PathMap>$(MSBuildProjectDirectory)=/_/</PathMap>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="config-schema.json" LogicalName="config-schema.json" /> <!-- made by tools/make-config-schema.js -->
+    <InternalsVisibleTo Include="HytaleManager.Tests" />
+    <Using Include="HytaleManager.Lang" Static="true" /> <!-- T("…"): the text in the chosen language -->
+  </ItemGroup>
+
+</Project>
