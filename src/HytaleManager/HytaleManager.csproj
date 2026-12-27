@@ -10,7 +10,7 @@
     <RootNamespace>HytaleManager</RootNamespace>
     <ApplicationHighDpiMode>SystemAware</ApplicationHighDpiMode>
     <ApplicationIcon>app.ico</ApplicationIcon> <!-- made by tools/make-icon.cs -->
-    <Version>0.5.0</Version>
+    <Version>0.5.1</Version>
     <NoWarn>$(NoWarn);WFO1000</NoWarn> <!-- about the visual designer, which these windows are not made with -->
     <Product>Hytale Manager</Product>
     <AssemblyTitle>Hytale Manager</AssemblyTitle>

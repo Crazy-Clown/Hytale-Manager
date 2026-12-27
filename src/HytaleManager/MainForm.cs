@@ -16,7 +16,7 @@ internal sealed partial class MainForm : Form
 
     private readonly List<(NavButton Button, Control Page)> _pages = [];
     private readonly Panel _content = new() { BackColor = Theme.Base };
-    private readonly Stack _notices = new() { Gap = 12, BackColor = Theme.Base };
+    private readonly Stack _notices = new() { Gap = 12, BackColor = Theme.Base, AutoScroll = true };
     private readonly Stack _navigation = new() { Gap = 4, BackColor = Theme.Side };
     private readonly PushButton _quit = new(T("Exit"), Glyphs.Power);
     private readonly Choice _choice = new(T("Server")) { Wide = 260 };
@@ -137,6 +137,9 @@ internal sealed partial class MainForm : Form
         _choice.SetBounds(_new.Left - Theme.U(272), (Top_ - Theme.U(36)) / 2, Theme.U(260), Theme.U(36));
         var width = wide - Side_ - Theme.U(1);
         var notices = _notices.Controls.Cast<Control>().Any(Stack.IsShown) ? _notices.GetPreferredSize(new Size(width, 0)).Height : 0;
+        // They leave the page room to be used, and scroll themselves if they don't fit.
+        var room = Math.Max(0, high - Top_ - 1);
+        notices = Math.Min(notices, Math.Max(room / 2, room - Theme.U(260)));
         _notices.SetBounds(Side_ + Theme.U(1), Top_ + 1, width, notices);
         _content.SetBounds(Side_ + Theme.U(1), Top_ + 1 + notices, width, Math.Max(0, high - Top_ - 1 - notices));
     }

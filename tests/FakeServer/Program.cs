@@ -81,9 +81,16 @@ int Download()
         if (File.Exists("nobody-signs-in")) Thread.Sleep(Timeout.Infinite);
         File.WriteAllText(credentials, "signed in");
     }
+    if (args.Contains("-print-version") && File.Exists("no-answer")) Thread.Sleep(Timeout.Infinite);
     if (args.Contains("-print-version")) { Console.WriteLine(File.ReadAllText("version.txt")); return 0; }
     if (File.Exists("no-access")) { Console.Error.WriteLine("404 Not Found"); return 1; }
     if (File.Exists("firewall")) { Console.Error.WriteLine("2026/12/26 09:45:18 error downloading: HTTP status 403 Forbidden: header 'Content-Type' value denied"); return 1; }
+    if (File.Exists("stalls")) { Console.Write("\rdownloading 12.0% (1 MB / 2 MB)\r"); Thread.Sleep(Timeout.Infinite); }
+    if (File.Exists("only-grows")) // says nothing, but the file does
+        using (var file = new FileStream(Value("-download-path"), FileMode.Create, FileAccess.Write, FileShare.Read))
+            for (var i = 0; i < 8; i++) { file.Write(new byte[1 << 20]); file.Flush(); Thread.Sleep(400); }
+    if (File.Exists("only-grows")) File.Delete(Value("-download-path"));
+    if (File.Exists("talks-a-lot")) for (var i = 0; i < 20_000; i++) Console.Write($"\r[====] {i / 200.0:0.0}% ({i} MB / 20000 MB)");
     Console.Write("\rdownloading 50.0% (1 MB / 2 MB)\rdownloading 100.0% (2 MB / 2 MB)\n");
     File.Copy("package.zip", Value("-download-path"));
     return 0;

@@ -24,8 +24,8 @@ internal sealed partial class MainForm
             {
                 _codeAbout,
                 new Row(_code, _openSignIn, _copyLink, _copyCode, _cancelSignIn) { Gap = 16 },
-                _elsewhere,
                 new Note(T("Check that the sign-in page shows exactly this code, and approve only if it does. If the code is different, close the page: that request isn't from this app.")),
+                _elsewhere,
             },
         }) { EdgeColour = Theme.Gold };
         _loginBox = new Box("", "", new Row(_loginText, _authorize) { Fill = _loginText }) { EdgeColour = Theme.Gold };
@@ -42,7 +42,7 @@ internal sealed partial class MainForm
         _copyLink.Click += (_, _) => { if (_shownPrompt != null) Copy(_shownPrompt.Url); };
         _copyCode.Click += (_, _) => { if (_shownPrompt != null) Copy(_shownPrompt.Code); };
         _authorize.Click += async (_, _) => { if (_unauthorized is { } server) await AuthorizeAsync(server); };
-        _cancelSignIn.Click += (_, _) => _signIn?.Cancel();
+        _cancelSignIn.Click += (_, _) => { if (_installPrompt != null) _install?.Cancel(); else _signIn?.Cancel(); };
         _account.Changed += () => OnUi(RefreshAll);
         _cancelInstall.Click += (_, _) => _install?.Cancel();
         _getJava.Click += (_, _) => OpenPage(JavaFinder.DownloadPage);
@@ -110,9 +110,13 @@ internal sealed partial class MainForm
         }
     }
 
+    private string _installStep = "";
+
     private void ShowProgress(InstallProgress progress)
     {
-        _installText.Set($"“{_installName}”: {progress.Text}" + (progress.Percent is { } percent ? $" {percent:0}%" : ""));
+        if (_install == null) return; // the last word of one that has ended
+        if (progress.Text != _installStep) AppLog.Write($"“{_installName}”: {_installStep = progress.Text}"); // tells later where it stood still
+        _installText.Set($"“{_installName}”: {progress.Text}" + (progress.Percent is { } percent ? $" {percent:0}%" : progress.Detail.Length > 0 ? $" {progress.Detail}" : ""));
         _progress.Set(progress.Percent);
     }
 
@@ -126,10 +130,10 @@ internal sealed partial class MainForm
         {
             _code.Set(_shownPrompt.ReadableCode);
             _elsewhere.Set(T($"You can also sign in on another PC or a phone: use Copy Link, and open it in a browser there. This window goes on by itself once you have approved it.\n{_shownPrompt.Url}"));
-            _codeAbout.Set(_installPrompt != null ? T("To download the server, Hytale wants to know who you are.") 
+            _codeAbout.Set(_installPrompt != null ? T($"To download “{_installName}”, Hytale wants to know who you are. The download waits until you have approved this code.")
                 : _accountPrompt != null ? T("This authorizes your servers, so that players can join them. You only do it once: Hytale Manager keeps the sign-in, for new servers too.")
                 : T($"This authorizes “{waiting!.Settings.Name}”, so that players can join it."));
-            Stack.Show(_cancelSignIn, _shownPrompt == _accountPrompt, layOut: false);
+            Stack.Show(_cancelSignIn, _shownPrompt == _accountPrompt || _shownPrompt == _installPrompt, layOut: false);
         }
         _unauthorized = inOrder.Find(s => (s is { NeedsLogin: true, Prompt: null } || s.LostLogin) && s.Runner.State == ServerState.Running);
         if (_unauthorized != null)
@@ -143,7 +147,7 @@ internal sealed partial class MainForm
         }
         var before = _notices.Controls.Cast<Control>().Select(Stack.IsShown).ToList();
         Stack.Show(_codeBox, _shownPrompt != null, layOut: false);
-        Stack.Show(_installBox, _install != null, layOut: false);
+        Stack.Show(_installBox, _install != null && _installPrompt == null, layOut: false); // while it waits for a sign-in, that is all there is to see
         foreach (var button in new[] { _installJava, _getJava, _haveJava }) Stack.Show(button, _javaWork == null, layOut: false);
         Stack.Show(_cancelJava, _javaWork != null && !_javaInstalling, layOut: false);
         _javaText.Parent?.PerformLayout();

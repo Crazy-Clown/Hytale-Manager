@@ -38,7 +38,10 @@ public static class ServerPackage
     /// Everything is unpacked before the first file is replaced, and an update that is interrupted after that is finished
     /// when the server is started.
     /// </summary>
-    public static async Task InstallAsync(string package, ServerLayout layout, IProgress<InstallProgress>? progress, CancellationToken ct)
+    public static Task InstallAsync(string package, ServerLayout layout, IProgress<InstallProgress>? progress, CancellationToken ct) =>
+        Task.Run(() => Install(package, layout, progress, ct), CancellationToken.None); // all of it aside: also looking for space and old files takes a while on a slow drive
+
+    private static void Install(string package, ServerLayout layout, IProgress<InstallProgress>? progress, CancellationToken ct)
     {
         if (layout.IsInUse()) throw new IOException(T("The server is running. Stop it first."));
         var updater = Path.Combine(layout.Root, "updater");
@@ -50,12 +53,12 @@ public static class ServerPackage
         {
             progress?.Report(new(T("Unpacking the server...")));
             Delete(unpacked);
-            await ZipFile.ExtractToDirectoryAsync(package, unpacked, ct).ConfigureAwait(false);
+            Unpack(package, unpacked, progress, ct);
 
             if (File.Exists(layout.Jar))
             {
                 progress?.Report(new(T("Backing up the worlds and the old version...")));
-                await Task.Run(() => BackUp(layout, ct), ct).ConfigureAwait(false);
+                BackUp(layout, ct);
             }
             progress?.Report(new(T("Putting the files in place...")));
             Delete(layout.Staging);
@@ -63,14 +66,44 @@ public static class ServerPackage
         }
         catch
         {
-            try { Delete(unpacked); } catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { }
+            try
+            {
+                Delete(unpacked);
+                // A new server that didn't work out leaves no folders, so that its name can be used again.
+                foreach (var folder in new[] { updater, layout.Root }) if (!Directory.EnumerateFileSystemEntries(folder).Any()) Directory.Delete(folder);
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { }
             throw;
         }
-        await Task.Run(() =>
+        KeepOldVersion(layout);
+        StagedUpdate.Apply(layout);
+    }
+
+    private static void Unpack(string package, string folder, IProgress<InstallProgress>? progress, CancellationToken ct)
+    {
+        using var zip = ZipFile.OpenRead(package);
+        var root = Path.GetFullPath(folder) + Path.DirectorySeparatorChar;
+        var (total, done, told, buffer) = (Math.Max(1, zip.Entries.Sum(e => e.Length)), 0L, 0, new byte[1 << 18]);
+        foreach (var entry in zip.Entries)
         {
-            KeepOldVersion(layout);
-            StagedUpdate.Apply(layout);
-        }, CancellationToken.None).ConfigureAwait(false);
+            var file = Path.GetFullPath(Path.Combine(root, entry.FullName));
+            if (!file.StartsWith(root, StringComparison.OrdinalIgnoreCase)) throw new InvalidDataException(T("The package has files that would go elsewhere."));
+            if (entry.Name.Length == 0) { Directory.CreateDirectory(file); continue; }
+            Directory.CreateDirectory(Path.GetDirectoryName(file)!);
+            using (var source = entry.Open())
+            using (var target = new FileStream(file, FileMode.CreateNew, FileAccess.Write, FileShare.None))
+            {
+                int n;
+                while ((n = source.Read(buffer)) > 0)
+                {
+                    ct.ThrowIfCancellationRequested();
+                    target.Write(buffer, 0, n);
+                    done += n;
+                    if ((int)(100 * done / total) is var percent && percent != told) progress?.Report(new(T("Unpacking the server..."), told = percent));
+                }
+            }
+            File.SetLastWriteTime(file, entry.LastWriteTime.DateTime);
+        }
     }
 
     private static IEnumerable<DirectoryInfo> WorldFolders(ServerLayout layout) =>

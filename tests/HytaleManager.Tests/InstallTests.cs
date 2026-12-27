@@ -103,6 +103,84 @@ public sealed class InstallTests : IDisposable
         await Assert.ThrowsAnyAsync<OperationCanceledException>(() => GetAsync(cancel.Token));
     }
 
+    private sealed class Heard : IProgress<InstallProgress>
+    {
+        public List<InstallProgress> All { get; } = [];
+        public void Report(InstallProgress value) { lock (All) All.Add(value); }
+    }
+
+    private HytaleDownloader Impatient(double seconds) => new(new HttpClient(), _tool, Path.Combine(_server.Layout.Root, "packages"))
+    {
+        AnswerLimit = TimeSpan.FromSeconds(seconds), StallLimit = TimeSpan.FromSeconds(seconds), SignInLimit = TimeSpan.FromSeconds(seconds),
+    };
+
+    [Theory]
+    [InlineData("no-answer", "didn't answer")]
+    [InlineData("stalls", "stood still")]
+    [InlineData("nobody-signs-in", "approved")]
+    public async Task GivesUpInsteadOfWaitingForever(string how, string says)
+    {
+        if (how != "nobody-signs-in") File.WriteAllText(Path.Combine(_tool, "credentials.json"), "signed in");
+        File.WriteAllText(Path.Combine(_tool, how), "");
+        var wrong = await Assert.ThrowsAsync<IOException>(() => Impatient(1.5).GetPackageAsync("release", null, default).WaitAsync(TimeSpan.FromSeconds(20)));
+        Assert.Contains(says, wrong.Message);
+        File.Delete(Path.Combine(_tool, how));
+        Assert.True(ServerPackage.IsValid(await GetAsync())); // nothing is left that is in the way
+    }
+
+    [Fact]
+    public async Task ADownloadThatOnlyGrowsIsNotGivenUp()
+    {
+        File.WriteAllText(Path.Combine(_tool, "credentials.json"), "signed in");
+        File.WriteAllText(Path.Combine(_tool, "only-grows"), "");
+        var heard = new Heard();
+        Assert.True(ServerPackage.IsValid(await Impatient(2).GetPackageAsync("release", heard, default)));
+        Assert.Contains(heard.All, p => p.Detail.EndsWith("MB") && p.Percent == null);
+    }
+
+    [Fact]
+    public async Task TellsOnlyWholePercents()
+    {
+        File.WriteAllText(Path.Combine(_tool, "talks-a-lot"), "");
+        var heard = new Heard();
+        var done = 0;
+        _downloader.LoginDone += () => done++;
+        await _downloader.GetPackageAsync("release", heard, default).WaitAsync(TimeSpan.FromSeconds(20));
+        Assert.InRange(heard.All.Count, 50, 120);
+        Assert.InRange(done, 1, 5);
+    }
+
+    [Fact]
+    public async Task EndsADownloaderThatWasLeftFromBefore()
+    {
+        File.WriteAllText(Path.Combine(_tool, "credentials.json"), "signed in");
+        File.WriteAllText(Path.Combine(_tool, "no-answer"), "");
+        using var left = System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(Path.Combine(_tool, "hytale-downloader.exe"), ["-print-version", "-credentials-path", "credentials.json"]) { WorkingDirectory = _tool, CreateNoWindow = true })!;
+        File.Delete(Path.Combine(_tool, "no-answer"));
+        await Task.Delay(500);
+        await GetAsync();
+        Assert.True(left.WaitForExit(5000));
+    }
+
+    [Fact]
+    public async Task TellsHowFarUnpackingIs()
+    {
+        var heard = new Heard();
+        await ServerPackage.InstallAsync(await GetAsync(), new ServerLayout(Path.Combine(_server.Layout.Root, "fresh")), heard, default);
+        Assert.Contains(heard.All, p => p.Percent == 100);
+    }
+
+    [Fact]
+    public async Task ANewServerThatFailsLeavesNoFolder()
+    {
+        var package = await GetAsync();
+        using (var zip = ZipFile.Open(package, ZipArchiveMode.Update)) using (var writer = new StreamWriter(zip.CreateEntry("../../outside.txt").Open())) writer.Write("bad");
+        var layout = new ServerLayout(Path.Combine(_server.Layout.Root, "fresh"));
+        await Assert.ThrowsAsync<InvalidDataException>(() => ServerPackage.InstallAsync(package, layout, null, default));
+        Assert.False(Directory.Exists(layout.Root));
+        Assert.False(File.Exists(Path.Combine(_server.Layout.Root, "outside.txt")));
+    }
+
     [Fact]
     public async Task InstallsANewServer()
     {
